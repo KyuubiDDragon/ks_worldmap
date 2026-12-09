@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>KyuubiSoft World Map</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="atlas-footer.css" />
+    </head>
+    <body>
+        <div id="atlas-footer" hidden>
+            <kbd></kbd><span aria-live="polite"></span>
+        </div>
+        <main id="worldmap" hidden>
+            <section id="picker" class="panel picker" aria-labelledby="picker-title">
+                <header>
+                    <div>
+                        <span class="eyebrow">KYUUBISOFT</span>
+                        <h1 id="picker-title" data-i18n="map">Karte</h1>
+                    </div>
+                    <button
+                        class="icon-button"
+                        data-close
+                        aria-label="Schließen"
+                        data-label="close"
+                    >
+                        <span data-icon="close"></span>
+                    </button>
+                </header>
+                <p data-i18n="choose">Wie möchtest du dich umsehen?</p>
+                <div class="choices">
+                    <button data-mode="normal">
+                        <span class="choice-art flat" aria-hidden="true"
+                            ><i></i><i></i><i></i><b></b></span
+                        ><strong data-i18n="normal">Normal</strong
+                        ><small data-i18n="normalHint">Die gewohnte Straßenkarte</small
+                        ><span class="last-used" data-last="normal" data-i18n="last"
+                            >Zuletzt verwendet</span
+                        >
+                    </button>
+                    <button data-mode="3d">
+                        <span class="choice-art depth" aria-hidden="true"
+                            ><i></i><i></i><i></i><b></b></span
+                        ><strong>3D</strong
+                        ><small data-i18n="threeHint">Die Stadt aus einer neuen Perspektive</small
+                        ><span class="last-used" data-last="3d" data-i18n="last"
+                            >Zuletzt verwendet</span
+                        >
+                    </button>
+                </div>
+            </section>
+
+            <section id="map-view" hidden aria-label="3D-Karte">
+                <div id="map-surface" aria-label="Karte verschieben oder drehen"></div>
+                <div id="marker-layer"></div>
+                <div id="loading" aria-live="polite">
+                    <span class="loading-ring"></span>
+                    <p data-i18n="loading">Umgebung wird geladen …</p>
+                </div>
+                <header class="map-header">
+                    <div class="panel map-title">
+                        <span data-icon="map"></span>
+                        <div>
+                            <span class="eyebrow">LOS SANTOS & BLAINE COUNTY</span>
+                            <h1 data-i18n="map">Karte</h1>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="panel mode-switch" aria-label="Kartenansicht">
+                            <button data-mode="normal" data-i18n="normal">Normal</button
+                            ><button data-mode="3d" aria-pressed="true">3D</button>
+                        </div>
+                        <button
+                            class="panel icon-button"
+                            data-close
+                            aria-label="Schließen"
+                            data-label="close"
+                        >
+                            <span data-icon="close"></span>
+                        </button>
+                    </div>
+                </header>
+                <aside class="panel places">
+                    <button id="places-toggle" aria-expanded="true">
+                        <span
+                            ><span data-i18n="places">Orte entdecken</span>
+                            <small id="place-count">0</small></span
+                        ><span data-icon="chevron"></span>
+                    </button>
+                    <div class="places-content">
+                        <label class="search"
+                            ><span data-icon="search"></span
+                            ><input
+                                id="search"
+                                type="search"
+                                maxlength="100"
+                                placeholder="Ort suchen …"
+                                aria-label="Ort suchen"
+                                data-placeholder="search"
+                        /></label>
+                        <label class="filter"
+                            ><span data-i18n="category">Kategorie</span
+                            ><select id="category">
+                                <option value="all" data-i18n="all">Alle Orte</option>
+                                <option value="shop" data-i18n="shop">Einkaufen</option>
+                                <option value="service" data-i18n="service">Einrichtungen</option>
+                                <option value="home" data-i18n="home">Wohnen</option>
+                                <option value="activity" data-i18n="activity">Freizeit</option>
+                                <option value="transport" data-i18n="transport">
+                                    Verbindungen
+                                </option>
+                                <option value="location" data-i18n="location">Weitere Orte</option>
+                            </select></label
+                        >
+                        <div id="place-list" role="list" aria-label="Orte"></div>
+                        <p id="empty" data-i18n="empty">Keine Orte in dieser Auswahl.</p>
+                    </div>
+                </aside>
+                <section class="panel detail" id="detail" hidden aria-labelledby="place-title">
+                    <button
+                        class="icon-button"
+                        id="dismiss-detail"
+                        aria-label="Auswahl schließen"
+                        data-label="dismiss"
+                    >
+                        <span data-icon="close"></span>
+                    </button>
+                    <span class="eyebrow" id="place-category"></span>
+                    <h2 id="place-title"></h2>
+                    <button class="primary" id="set-waypoint">
+                        <span data-icon="waypoint"></span
+                        ><span data-i18n="setWaypoint">Wegpunkt setzen</span>
+                    </button>
+                </section>
+                <nav class="panel camera-controls" aria-label="Kamera">
+                    <button
+                        class="icon-button"
+                        data-control="north"
+                        aria-label="Nach Norden ausrichten"
+                        data-label="north"
+                    >
+                        <span id="north-arrow">↑</span><small>N</small>
+                    </button>
+                    <span class="divider"></span>
+                    <button
+                        class="icon-button"
+                        data-zoom="-180"
+                        aria-label="Vergrößern"
+                        data-label="zoomIn"
+                    >
+                        <span data-icon="plus"></span>
+                    </button>
+                    <button
+                        class="icon-button"
+                        data-zoom="180"
+                        aria-label="Verkleinern"
+                        data-label="zoomOut"
+                    >
+                        <span data-icon="minus"></span>
+                    </button>
+                    <span class="divider"></span>
+                    <button
+                        class="icon-button"
+                        data-control="origin"
+                        aria-label="Eigene Umgebung"
+                        data-label="origin"
+                    >
+                        <span data-icon="target"></span>
+                    </button>
+                    <button
+                        class="icon-button"
+                        data-control="reset"
+                        aria-label="Ansicht zurücksetzen"
+                        data-label="reset"
+                    >
+                        <span data-icon="reset"></span>
+                    </button>
+                    <button
+                        class="icon-button"
+                        data-control="clearWaypoint"
+                        aria-label="Wegpunkt entfernen"
+                        data-label="clearWaypoint"
+                    >
+                        <span data-icon="unpin"></span>
+                    </button>
+                </nav>
+                <footer class="panel gestures">
+                    <span data-i18n="panHint">Ziehen: verschieben</span
+                    ><span data-i18n="rotateHint">Rechte Maustaste: drehen</span
+                    ><span data-i18n="zoomHint">Mausrad: zoomen</span
+                    ><span data-i18n="pointHint">Doppelklick: Wegpunkt</span
+                    ><span><kbd>ESC</kbd> <span data-i18n="close">Schließen</span></span>
+                </footer>
+            </section>
+            <p class="panel toast" id="toast" hidden role="status"></p>
+        </main>
+        <script src="atlas-footer.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

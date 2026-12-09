@@ -1,0 +1,33 @@
+#atlas-footer {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8vh;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    font:
+        500 1.77vh / 1 Arial,
+        sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+#atlas-footer[hidden] {
+    display: none;
+}
+
+#atlas-footer[data-hover='true'] {
+    background: #e8e8e8;
+    color: #141414;
+}
+
+#atlas-footer kbd {
+    padding: 0.24vh 0.52vh;
+    border: 0.12vh solid currentColor;
+    border-radius: 0.27vh;
+    font:
+        700 1.4vh / 1 Arial,
+        sans-serif;
+}
